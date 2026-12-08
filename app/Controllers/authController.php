@@ -158,6 +158,7 @@ class FreshRSS_auth_Controller extends FreshRSS_ActionController {
 			$userConf = FreshRSS_user_Controller::checkUsername($username) && FreshRSS_user_Controller::userExists($username) ?
 				FreshRSS_UserConfiguration::getForUser($username) : null;
 			if ($userConf === null) {
+				Minz_Log::warning("Invalid user name for user={$username}, ip_address={$ip_address}");
 				self::loginFailed(403, _t('feedback.auth.login.invalid'));
 				return;
 			}
